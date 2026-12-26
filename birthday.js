@@ -6,34 +6,36 @@
 const birthdayMusic = document.getElementById("birthdayMusic");
 const musicButton = document.getElementById("musicButton");
 
+birthdayMusic.volume = 1;
+
 musicButton.addEventListener("click", async function () {
 
-  if (birthdayMusic.paused) {
-
     try {
-      await birthdayMusic.play();
 
-      musicButton.innerHTML = "❚❚ Pause Music 🎵";
-      musicButton.setAttribute("aria-pressed", "true");
+        if (birthdayMusic.paused) {
+
+            await birthdayMusic.play();
+
+            musicButton.innerHTML = "❚❚ Pause Music 🎵";
+            musicButton.setAttribute("aria-pressed", "true");
+
+        } else {
+
+            birthdayMusic.pause();
+
+            musicButton.innerHTML = "▶ Play Music 🎵";
+            musicButton.setAttribute("aria-pressed", "false");
+
+        }
 
     } catch (error) {
 
-      musicButton.innerHTML = "▶ Try Again 🎵";
-      console.log("Music error:", error);
+        console.error("Music playback error:", error);
+        musicButton.innerHTML = "▶ Try Again 🎵";
 
     }
 
-  } else {
-
-    birthdayMusic.pause();
-
-    musicButton.innerHTML = "▶ Play Music 🎵";
-    musicButton.setAttribute("aria-pressed", "false");
-
-  }
-
 });
-
 
 /* =================================
    2. SURPRISE BUTTON
@@ -115,7 +117,6 @@ birthdayCake.addEventListener("click", function () {
   }, 700);
 
 });
-
 
 /* =================================
    4. SPECIAL BIRTHDAY LETTER

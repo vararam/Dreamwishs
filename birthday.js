@@ -1,4 +1,3 @@
-
 /* =================================
    1. BACKGROUND MUSIC
 ================================= */
@@ -6,34 +5,51 @@
 const birthdayMusic = document.getElementById("birthdayMusic");
 const musicButton = document.getElementById("musicButton");
 
-birthdayMusic.volume = 1;
+let isStarting = false;
 
 musicButton.addEventListener("click", async function () {
 
-    try {
+    if (isStarting) return;
 
-        if (birthdayMusic.paused) {
+    if (birthdayMusic.paused) {
+
+        isStarting = true;
+        musicButton.disabled = true;
+
+        try {
 
             await birthdayMusic.play();
 
             musicButton.innerHTML = "❚❚ Pause Music 🎵";
             musicButton.setAttribute("aria-pressed", "true");
 
-        } else {
+        } catch (error) {
 
-            birthdayMusic.pause();
+            console.error("Music Error:", error);
 
-            musicButton.innerHTML = "▶ Play Music 🎵";
-            musicButton.setAttribute("aria-pressed", "false");
+            musicButton.innerHTML = "▶ Try Again 🎵";
+
+        } finally {
+
+            isStarting = false;
+            musicButton.disabled = false;
 
         }
 
-    } catch (error) {
+    } else {
 
-        console.error("Music playback error:", error);
-        musicButton.innerHTML = "▶ Try Again 🎵";
+        birthdayMusic.pause();
+
+        musicButton.innerHTML = "▶ Play Music 🎵";
+        musicButton.setAttribute("aria-pressed", "false");
 
     }
+
+});
+
+birthdayMusic.addEventListener("ended", function () {
+
+    musicButton.innerHTML = "▶ Play Music 🎵";
 
 });
 
